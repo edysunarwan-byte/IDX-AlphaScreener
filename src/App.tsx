@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { RefreshCw } from 'lucide-react';
+import { Code2, RefreshCw } from 'lucide-react';
 import type {
   DeliveryLogEntry,
   SchedulerSettings,
@@ -10,11 +10,12 @@ import { MorningSummaryView } from './components/MorningSummaryView';
 import { AllStocksView } from './components/AllStocksView';
 import { MethodologyView } from './components/MethodologyView';
 import { TelegramScheduleView } from './components/TelegramScheduleView';
+import { CodeExportView } from './components/CodeExportView';
 import { StockDetailPanel } from './components/StockDetailPanel';
 import { OfflineIndicator } from './components/OfflineIndicator';
 import { apiUrl } from './lib/api';
 
-type ActiveTab = 'summary' | 'sharia' | 'all' | 'methodology' | 'telegram';
+type ActiveTab = 'summary' | 'sharia' | 'all' | 'methodology' | 'telegram' | 'code';
 
 const DEFAULT_SETTINGS: SchedulerSettings = {
   enabled: true,
@@ -283,13 +284,26 @@ export default function App() {
             onNotify={showToast}
           />
         )}
+
+        {activeTab === 'code' && <CodeExportView onNotify={showToast} />}
       </main>
 
       {/* Clean Minimal Footer */}
       <footer className="border-t border-slate-200 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
           <span>IDX AlphaScreener · Analisis Kuantitatif Bursa Efek Indonesia</span>
-          <span>Bukan ajakan beli/jual. Selalu konfirmasi bid/offer saat pra-pembukaan 08:45 WIB.</span>
+          <div className="flex flex-wrap items-center gap-4">
+            <button
+              type="button"
+              onClick={() => setActiveTab('code')}
+              className="inline-flex items-center gap-1.5 text-teal-700 hover:text-teal-800 font-semibold whitespace-nowrap cursor-pointer"
+            >
+              <Code2 className="w-3.5 h-3.5" />
+              <span>Unduh / Copy Source Code</span>
+            </button>
+            <span aria-hidden="true">·</span>
+            <span>Bukan ajakan beli/jual. Selalu konfirmasi bid/offer saat pra-pembukaan 08:45 WIB.</span>
+          </div>
         </div>
       </footer>
 

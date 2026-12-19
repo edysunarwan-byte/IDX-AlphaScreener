@@ -1,4 +1,4 @@
-import { ArrowUpRight, ChevronRight, Send } from 'lucide-react';
+import { ArrowUpRight, ChevronRight, Code2, Send } from 'lucide-react';
 import type {
   SchedulerSettings,
   ScreenedStock,
@@ -15,7 +15,7 @@ interface MorningSummaryViewProps {
   onSelectStock: (stock: ScreenedStock) => void;
   onSendTelegram: (scope: 'all' | 'sharia') => void;
   onRunScreening: () => void;
-  onNavigateTab: (tab: 'summary' | 'sharia' | 'all' | 'methodology' | 'telegram') => void;
+  onNavigateTab: (tab: 'summary' | 'sharia' | 'all' | 'methodology' | 'telegram' | 'code') => void;
 }
 
 export function MorningSummaryView({
@@ -110,12 +110,20 @@ export function MorningSummaryView({
         </div>
 
         <div className="flex flex-wrap items-center gap-3 shrink-0">
-          <PWAInstallButton />
+          <PWAInstallButton onOpenCodeExport={() => onNavigateTab('code')} />
+          <button
+            type="button"
+            onClick={() => onNavigateTab('code')}
+            className="inline-flex items-center gap-2 px-3.5 py-2 text-sm font-medium text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+          >
+            <Code2 className="w-4 h-4 text-teal-700" />
+            <span>Unduh / Copy Kode</span>
+          </button>
           <button
             type="button"
             onClick={() => onSendTelegram(mode)}
             disabled={isSendingTelegram}
-            className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-slate-800 bg-white border border-slate-300 hover:bg-slate-50 rounded-lg transition-colors disabled:opacity-50 whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-slate-800 bg-white border border-slate-300 hover:bg-slate-50 rounded-lg transition-colors disabled:opacity-50 whitespace-nowrap shrink-0 cursor-pointer"
           >
             <Send className="w-4 h-4 text-teal-700" />
             <span>

@@ -18,6 +18,12 @@ import {
   saveLatestRun,
   updateSettings,
 } from './src/server/stateStore.ts';
+import {
+  buildProjectZipBuffer,
+  listExportableFiles,
+  readExportableRawFile,
+  readExportableTextFile,
+} from './src/server/codeExporter.ts';
 import type { ScreeningRunResult, TelegramReportScope } from './src/types/screener.ts';
 
 const PORT = Number(process.env.PORT || 3000);
@@ -371,6 +377,64 @@ async function startServer() {
         ? qScope
         : settings.telegramScope;
     res.json({ previewText: formatTelegramScreeningMessage(latest, scope) });
+  });
+
+  // List exportable source files (excludes secrets, .env, state files, node_modules, build outputs)
+  app.get('/api/code/files', (_req, res) => {
+    const files = listExportableFiles();
+    const totalBytes = files.reduce((acc, f) => acc + f.size, 0);
+    res.json({
+      files,
+      totalFiles: files.length,
+      totalBytes,
+    });
+  });
+
+  // Read single allowlisted source file text for preview & clipboard copy
+  app.get('/api/code/file', (req, res) => {
+    const reqPath = typeof req.query.path === 'string' ? req.query.path : '';
+    const fileData = readExportableTextFile(reqPath);
+    if (!fileData) {
+      res.status(404).json({ error: 'File tidak ditemukan atau tidak diizinkan.' });
+      return;
+    }
+    res.json(fileData);
+  });
+
+  // Download single allowlisted file
+  app.get('/api/code/raw', (req, res) => {
+    const reqPath = typeof req.query.path === 'string' ? req.query.path : '';
+    const raw = readExportableRawFile(reqPath);
+    if (!raw) {
+      res.status(404).json({ error: 'File tidak ditemukan atau tidak diizinkan.' });
+      return;
+    }
+    const safeFileName = raw.fileName.replace(/[^a-zA-Z0-9._-]/g, '_');
+    res.setHeader('Content-Type', 'application/octet-stream');
+    res.setHeader('Content-Disposition', `attachment; filename="${safeFileName}"`);
+    res.setHeader('X-Content-Type-Options', 'nosniff');
+    res.send(raw.buffer);
+  });
+
+  // Download complete project or Android/APK project as ZIP archive
+  app.get('/api/code/download', async (req, res) => {
+    try {
+      const scope = req.query.scope === 'android' ? 'android' : 'all';
+      const zipBuffer = await buildProjectZipBuffer(scope);
+      const filename =
+        scope === 'android'
+          ? 'idx-alphascreener-android-project.zip'
+          : 'idx-alphascreener-source-code.zip';
+      res.setHeader('Content-Type', 'application/zip');
+      res.setHeader('Content-Disposition', `attachment; filename="${filename}"`);
+      res.setHeader('Content-Length', String(zipBuffer.length));
+      res.setHeader('X-Content-Type-Options', 'nosniff');
+      res.send(zipBuffer);
+    } catch (err) {
+      res.status(500).json({
+        error: err instanceof Error ? err.message : 'Gagal membuat arsip ZIP kode sumber',
+      });
+    }
   });
 
   // Frontend middleware / static serving

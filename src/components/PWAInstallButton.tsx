@@ -1,8 +1,12 @@
 import { useState } from 'react';
-import { Download, Smartphone, X } from 'lucide-react';
+import { Code2, Download, Smartphone, X } from 'lucide-react';
 import { usePWAInstall } from '../hooks/usePWAInstall';
 
-export function PWAInstallButton() {
+interface PWAInstallButtonProps {
+  onOpenCodeExport?: () => void;
+}
+
+export function PWAInstallButton({ onOpenCodeExport }: PWAInstallButtonProps) {
   const { isInstallable, isInstalled, isIOS, install } = usePWAInstall();
   const [showGuide, setShowGuide] = useState(false);
 
@@ -93,13 +97,28 @@ export function PWAInstallButton() {
               </div>
             )}
 
-            <button
-              type="button"
-              onClick={() => setShowGuide(false)}
-              className="w-full py-2 text-sm font-semibold text-white bg-teal-700 hover:bg-teal-800 rounded-lg transition-colors"
-            >
-              Mengerti
-            </button>
+            <div className="flex flex-col sm:flex-row gap-2.5 pt-1">
+              {onOpenCodeExport && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setShowGuide(false);
+                    onOpenCodeExport();
+                  }}
+                  className="flex-1 inline-flex items-center justify-center gap-2 py-2 px-3 text-sm font-semibold text-teal-900 bg-teal-50 border border-teal-200 hover:bg-teal-100 rounded-lg transition-colors whitespace-nowrap cursor-pointer"
+                >
+                  <Code2 className="w-4 h-4 text-teal-700" />
+                  <span>Unduh / Salin Kode</span>
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={() => setShowGuide(false)}
+                className="flex-1 py-2 px-3 text-sm font-semibold text-white bg-teal-700 hover:bg-teal-800 rounded-lg transition-colors cursor-pointer"
+              >
+                Mengerti
+              </button>
+            </div>
           </div>
         </div>
       )}
