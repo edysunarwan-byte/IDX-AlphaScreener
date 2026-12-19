@@ -1,0 +1,6 @@
+{
+  "name": "IDX AlphaScreener",
+  "description": "Screener saham Bursa Efek Indonesia (IDX) berbasis fundamental dan teknikal untuk mendeteksi peluang Gap Up pembukaan, potensi ARA, dan Rebound kuat sebelum market buka dengan pengiriman otomatis ke Telegram.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

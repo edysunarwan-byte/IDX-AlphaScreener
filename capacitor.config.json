@@ -1,0 +1,12 @@
+{
+  "appId": "id.alphascreener.idx",
+  "appName": "IDX AlphaScreener",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": false,
+    "backgroundColor": "#f8fafc"
+  }
+}

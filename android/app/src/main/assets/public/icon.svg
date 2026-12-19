@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <rect width="512" height="512" rx="112" fill="#0F172A"/>
+  <rect x="36" y="36" width="440" height="440" rx="88" stroke="#1E293B" stroke-width="4"/>
+  <!-- Candlestick 1 -->
+  <line x1="148" y1="248" x2="148" y2="376" stroke="#14B8A6" stroke-width="14" stroke-linecap="round"/>
+  <rect x="124" y="278" width="48" height="68" rx="8" fill="#14B8A6"/>
+  <!-- Candlestick 2 -->
+  <line x1="256" y1="184" x2="256" y2="352" stroke="#14B8A6" stroke-width="14" stroke-linecap="round"/>
+  <rect x="232" y="216" width="48" height="104" rx="8" fill="#14B8A6"/>
+  <!-- Candlestick 3 (Breakout Bar) -->
+  <line x1="364" y1="118" x2="364" y2="314" stroke="#34D399" stroke-width="14" stroke-linecap="round"/>
+  <rect x="340" y="148" width="48" height="128" rx="8" fill="#34D399"/>
+  <!-- Trend line -->
+  <path d="M120 388 L392 128" stroke="#0D9488" stroke-opacity="0.45" stroke-width="8" stroke-linecap="round"/>
+</svg>
